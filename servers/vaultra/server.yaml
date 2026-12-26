@@ -1,0 +1,29 @@
+name: vaultra
+image: mcp/vaultra
+type: server
+meta:
+  category: ai
+  tags:
+    - memory
+    - knowledge-base
+    - sqlite
+    - qdrant
+    - obsidian
+    - rag
+about:
+  title: Vaultra MCP
+  description: Pluggable, local-first AI agent memory vault supporting SQLite Hybrid Search (FTS5 + Vector RRF), Qdrant, and Obsidian Markdown vaults with 9 MCP tools and SecretGuard.
+  icon: https://kevinap29.github.io/vaultra/logo-400.png
+source:
+  project: https://github.com/kevinap29/vaultra
+  branch: main
+  commit: f2cebc95c5493d9c24a0355dd3ab9870fb88a95f
+  dockerfile: deploy/Dockerfile
+run:
+  command:
+    - --stdio
+  volumes:
+    - vaultra-data:/app/data
+  env:
+    Vaultra__Storage__Provider: sqlite
+    Vaultra__Embedding__Provider: none
