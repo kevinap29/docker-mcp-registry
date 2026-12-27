@@ -1,0 +1,26 @@
+name: haspra
+image: mcp/haspra
+type: server
+meta:
+  category: devops
+  tags:
+    - workspace
+    - code-search
+    - security
+    - diff-approval
+    - dotnet
+    - sdlc
+about:
+  title: Haspra MCP
+  description: Local-first .NET 10 workspace MCP bridge with 5-gate security, diff approval, and 8 code tools.
+  icon: https://kevinap29.github.io/haspra/logo-400.png
+source:
+  project: https://github.com/kevinap29/haspra
+  branch: main
+  commit: aac9b4f491c08cb885fbe6c3e73cc9ff29e85c8d8dfef70687293c5b78db0717
+  dockerfile: deploy/glama.Dockerfile
+run:
+  volumes:
+    - haspra-data:/home/haspra/.config/haspra
+  env:
+    HASPRA_DATA_DIR: /home/haspra/.config/haspra
